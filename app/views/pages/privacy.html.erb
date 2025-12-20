@@ -1,0 +1,212 @@
+<% content_for :title, "Privacy Policy - #{@site_name}" %>
+
+<div class="min-h-screen bg-white py-20">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      <%# Back link %>
+      <%= link_to root_path, class: "inline-flex items-center text-green-600 hover:text-green-700 mb-8 transition-colors" do %>
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Back to Home
+      <% end %>
+
+      <article class="prose prose-lg prose-green max-w-none">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">Privacy Policy</h1>
+        
+        <p class="text-gray-500 text-sm mb-8">
+          <strong>Last Updated:</strong> <%= Date.current.strftime("%B %d, %Y") %>
+        </p>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Introduction</h2>
+          <p class="text-gray-600 mb-4">
+            <%= @site_name %> ("we," "our," or "us") is committed to protecting your privacy. 
+            This Privacy Policy explains how we collect, use, and safeguard your information 
+            when you use our sticker request service.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Information We Collect</h2>
+          
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">For PDF Sticker Requests:</h3>
+          <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
+            <li>City</li>
+            <li>Province</li>
+            <li>Number of stickers requested</li>
+          </ul>
+
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">For Printed Sticker Requests:</h3>
+          <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
+            <li>Name</li>
+            <li>Email address (required to send you the confirmation about delivery)</li>
+            <li>Mailing address (street, city, postal code, province)</li>
+            <li>Number of stickers requested</li>
+          </ul>
+
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">Automatically Collected:</h3>
+          <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
+            <li>IP address (for security and rate limiting)</li>
+          </ul>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">How We Use Your Information</h2>
+          <p class="text-gray-600 mb-4">We use your information solely to:</p>
+          <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
+            <li>Mail printed stickers to your address</li>
+            <li>Prevent abuse through rate limiting</li>
+            <li>Generate anonymous statistics about our environmental impact</li>
+          </ul>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Data Retention & Deletion</h2>
+          <p class="text-gray-600 mb-4">
+            We follow a strict data minimization policy. Your personal information is 
+            automatically deleted from our systems once your request is fulfilled.
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900 border-b">Data</th>
+                  <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900 border-b">Retention Period</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                <tr>
+                  <td class="px-4 py-3 text-gray-600">Name</td>
+                  <td class="px-4 py-3 text-gray-600">Deleted after sticker is shipped</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-gray-600">Street address</td>
+                  <td class="px-4 py-3 text-gray-600">Deleted after sticker is shipped</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-gray-600">Postal code</td>
+                  <td class="px-4 py-3 text-gray-600">Deleted after sticker is shipped</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-gray-600">Province</td>
+                  <td class="px-4 py-3 text-gray-600">Retained for regional statistics only</td>
+                </tr>
+                <tr class="bg-green-50">
+                  <td class="px-4 py-3 text-gray-900 font-medium">City</td>
+                  <td class="px-4 py-3 text-green-700">Retained for regional statistics only</td>
+                </tr>
+                <tr class="bg-green-50">
+                  <td class="px-4 py-3 text-gray-900 font-medium">IP address</td>
+                  <td class="px-4 py-3 text-green-700">Retained for security and rate limiting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mt-6">
+            <div class="flex items-start">
+              <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <p class="text-blue-800 text-sm">
+                <strong>Important:</strong> Personal identifying information is automatically deleted 
+                from our systems once your request is fulfilled. We retain only your city and province (for 
+                understanding regional demand) and IP address (for security purposes).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Data Security</h2>
+          <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
+            <li>All data is transmitted over encrypted HTTPS connections</li>
+            <li>We use Google reCAPTCHA to prevent automated abuse</li>
+            <li>Rate limiting protects against excessive requests</li>
+          </ul>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Third-Party Services</h2>
+          <p class="text-gray-600 mb-4">We use the following third-party services:</p>
+          <ul class="list-disc list-inside text-gray-600 mb-4 space-y-2">
+            <li>
+              <strong>Google reCAPTCHA</strong> - For spam protection
+              (<a href="https://policies.google.com/privacy" class="text-green-600 hover:text-green-700 underline" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>)
+            </li>
+            <li>
+              <strong>Google Analytics</strong> - For site analytics
+              (<a href="https://policies.google.com/privacy" class="text-green-600 hover:text-green-700 underline" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>)
+            </li>
+            <li>
+              <strong>Mailgun</strong> - For email delivery
+              (<a href="https://www.mailgun.com/privacy-policy/" class="text-green-600 hover:text-green-700 underline" target="_blank" rel="noopener noreferrer">Mailgun's Privacy Policy</a>)
+            </li>
+          </ul>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Your Rights</h2>
+          <p class="text-gray-600 mb-4">You have the right to:</p>
+          <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
+            <li>Request information about data we hold about you</li>
+            <li>Request deletion of your data</li>
+          </ul>
+          <p class="text-gray-600">
+            Since we delete most personal data immediately after fulfilling your request, 
+            there is typically no data to request or delete.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Cookies</h2>
+          <p class="text-gray-600">
+            Google reCAPTCHA may set necessary cookies for security verification.
+            Security cookies ("_no_junk_mail_session") are essential for protecting our site from abuse and cannot be disabled.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Children's Privacy</h2>
+          <p class="text-gray-600">
+            Our service is available to all ages. We do not knowingly collect personal 
+            information from children under 13 beyond what is necessary to fulfill a 
+            sticker request, and this data is deleted immediately after fulfillment.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Changes to This Policy</h2>
+          <p class="text-gray-600">
+            We may update this Privacy Policy from time to time. The "Last Updated" date 
+            at the top of this page indicates when the policy was last revised.
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Contact Us</h2>
+          <p class="text-gray-600">
+            If you have questions about this Privacy Policy or our data practices, 
+            please contact us at: 
+            <a href="mailto:<%= @contact_email %>" class="text-green-600 hover:text-green-700 underline">
+              <%= @contact_email %>
+            </a>
+          </p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Open Source</h2>
+          <p class="text-gray-600">
+            This project is open source. You can review our code and data handling practices 
+            on 
+            <a href="https://github.com/uncommercial-org/no-junk-mail" class="text-green-600 hover:text-green-700 underline" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>.
+          </p>
+        </section>
+      </article>
+    </div>
+  </div>
+</div>

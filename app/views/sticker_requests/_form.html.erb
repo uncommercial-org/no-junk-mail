@@ -1,0 +1,233 @@
+<%= form_with model: sticker_request, 
+              local: true,
+              data: { controller: "form", turbo: false },
+              html: { 
+                aria: { describedby: "form-instructions" },
+                novalidate: true 
+              } do |f| %>
+  
+  <%# Screen reader instructions %>
+  <p id="form-instructions" class="sr-only">
+    Required fields are marked with an asterisk. Press Tab to navigate between fields.
+  </p>
+
+  <%# Error messages %>
+  <% if sticker_request.errors.any? %>
+    <div role="alert" aria-live="assertive" class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
+      <div class="flex items-start">
+        <svg class="w-5 h-5 text-red-600 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <div>
+          <h2 class="text-red-800 font-semibold mb-2">
+            Please fix the following errors:
+          </h2>
+          <ul class="list-disc list-inside text-red-700 text-sm space-y-1">
+            <% sticker_request.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Hidden request type %>
+  <%= f.hidden_field :request_type %>
+
+  <%# Email field (always shown) %>
+  <div class="mb-6">
+    <%= f.label :email, class: "form-label" do %>
+      Email Address <span class="text-red-500" aria-hidden="true">*</span>
+      <span class="sr-only">(required)</span>
+    <% end %>
+    <%= f.email_field :email, 
+                      required: true,
+                      placeholder: "your@email.com",
+                      autocomplete: "email",
+                      aria: { 
+                        required: true, 
+                        describedby: "email-hint",
+                        invalid: sticker_request.errors[:email].any?
+                      },
+                      class: "form-input #{sticker_request.errors[:email].any? ? 'border-red-500' : ''}" %>
+    <p id="email-hint" class="form-hint">
+      We'll send a confirmation to this address.
+    </p>
+    <% if sticker_request.errors[:email].any? %>
+      <p class="form-error" role="alert"><%= sticker_request.errors[:email].first %></p>
+    <% end %>
+  </div>
+
+  <%# Printed sticker fields %>
+  <% if sticker_request.printed_sticker? %>
+    <fieldset class="border-t border-gray-200 pt-6 mt-6">
+      <legend class="text-lg font-semibold text-gray-900 mb-4">Shipping Address</legend>
+      
+      <%# Name %>
+      <div class="mb-6">
+        <%= f.label :name, class: "form-label" do %>
+          Full Name <span class="text-red-500" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
+        <% end %>
+        <%= f.text_field :name, 
+                        required: true,
+                        placeholder: "John Smith",
+                        autocomplete: "name",
+                        aria: { 
+                          required: true,
+                          invalid: sticker_request.errors[:name].any?
+                        },
+                        class: "form-input #{sticker_request.errors[:name].any? ? 'border-red-500' : ''}" %>
+        <% if sticker_request.errors[:name].any? %>
+          <p class="form-error" role="alert"><%= sticker_request.errors[:name].first %></p>
+        <% end %>
+      </div>
+
+      <%# Address Line 1 %>
+      <div class="mb-6">
+        <%= f.label :address_line1, "Street Address", class: "form-label" do %>
+          Street Address <span class="text-red-500" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
+        <% end %>
+        <%= f.text_field :address_line1, 
+                        required: true,
+                        placeholder: "123 Main Street",
+                        autocomplete: "address-line1",
+                        aria: { 
+                          required: true,
+                          invalid: sticker_request.errors[:address_line1].any?
+                        },
+                        class: "form-input #{sticker_request.errors[:address_line1].any? ? 'border-red-500' : ''}" %>
+        <% if sticker_request.errors[:address_line1].any? %>
+          <p class="form-error" role="alert"><%= sticker_request.errors[:address_line1].first %></p>
+        <% end %>
+      </div>
+
+      <%# Address Line 2 %>
+      <div class="mb-6">
+        <%= f.label :address_line2, "Apartment, Suite, Unit (optional)", class: "form-label" %>
+        <%= f.text_field :address_line2, 
+                        placeholder: "Apt 4B",
+                        autocomplete: "address-line2",
+                        class: "form-input" %>
+      </div>
+
+      <%# City and Province %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <%= f.label :city, class: "form-label" do %>
+            City <span class="text-red-500" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          <% end %>
+          <%= f.text_field :city, 
+                          required: true,
+                          placeholder: "Vancouver",
+                          autocomplete: "address-level2",
+                          aria: { 
+                            required: true,
+                            invalid: sticker_request.errors[:city].any?
+                          },
+                          class: "form-input #{sticker_request.errors[:city].any? ? 'border-red-500' : ''}" %>
+          <% if sticker_request.errors[:city].any? %>
+            <p class="form-error" role="alert"><%= sticker_request.errors[:city].first %></p>
+          <% end %>
+        </div>
+
+        <div>
+          <%= f.label :province, class: "form-label" do %>
+            Province <span class="text-red-500" aria-hidden="true">*</span>
+            <span class="sr-only">(required)</span>
+          <% end %>
+          <%= f.select :province, 
+                      options_for_select([
+                        ["Alberta", "AB"],
+                        ["British Columbia", "BC"],
+                        ["Manitoba", "MB"],
+                        ["New Brunswick", "NB"],
+                        ["Newfoundland and Labrador", "NL"],
+                        ["Northwest Territories", "NT"],
+                        ["Nova Scotia", "NS"],
+                        ["Nunavut", "NU"],
+                        ["Ontario", "ON"],
+                        ["Prince Edward Island", "PE"],
+                        ["Quebec", "QC"],
+                        ["Saskatchewan", "SK"],
+                        ["Yukon", "YT"]
+                      ], sticker_request.province),
+                      { include_blank: "Select Province" },
+                      { 
+                        required: true,
+                        autocomplete: "address-level1",
+                        aria: { 
+                          required: true,
+                          invalid: sticker_request.errors[:province].any?
+                        },
+                        class: "form-input #{sticker_request.errors[:province].any? ? 'border-red-500' : ''}"
+                      } %>
+          <% if sticker_request.errors[:province].any? %>
+            <p class="form-error" role="alert"><%= sticker_request.errors[:province].first %></p>
+          <% end %>
+        </div>
+      </div>
+
+      <%# Postal Code %>
+      <div class="mb-6">
+        <%= f.label :postal_code, class: "form-label" do %>
+          Postal Code <span class="text-red-500" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
+        <% end %>
+        <%= f.text_field :postal_code, 
+                        required: true,
+                        placeholder: "V6B 1A1",
+                        autocomplete: "postal-code",
+                        pattern: "[A-Za-z]\\d[A-Za-z][ -]?\\d[A-Za-z]\\d",
+                        aria: { 
+                          required: true,
+                          describedby: "postal-hint",
+                          invalid: sticker_request.errors[:postal_code].any?
+                        },
+                        class: "form-input #{sticker_request.errors[:postal_code].any? ? 'border-red-500' : ''}" %>
+        <p id="postal-hint" class="form-hint">Canadian postal code format (e.g., V6B 1A1)</p>
+        <% if sticker_request.errors[:postal_code].any? %>
+          <p class="form-error" role="alert"><%= sticker_request.errors[:postal_code].first %></p>
+        <% end %>
+      </div>
+
+      <%# Quantity %>
+      <div class="mb-6">
+        <%= f.label :quantity, class: "form-label" do %>
+          Number of Stickers <span class="text-red-500" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
+        <% end %>
+        <%= f.number_field :quantity, 
+                          min: 1,
+                          max: 10,
+                          value: sticker_request.quantity || 1,
+                          required: true,
+                          aria: { 
+                            required: true,
+                            describedby: "quantity-hint",
+                            invalid: sticker_request.errors[:quantity].any?
+                          },
+                          class: "form-input w-32 #{sticker_request.errors[:quantity].any? ? 'border-red-500' : ''}" %>
+        <p id="quantity-hint" class="form-hint">
+          Request up to 10 stickers for yourself and your neighbours.
+        </p>
+        <% if sticker_request.errors[:quantity].any? %>
+          <p class="form-error" role="alert"><%= sticker_request.errors[:quantity].first %></p>
+        <% end %>
+      </div>
+    </fieldset>
+  <% else %>
+    <%# Hidden quantity for PDF requests %>
+    <%= f.hidden_field :quantity, value: 1 %>
+  <% end %>
+
+  <%# Submit button %>
+  <div class="mt-8">
+    <%= f.submit sticker_request.pdf? ? "Download PDF" : "Request Printed Stickers",
+                class: "btn-primary w-full text-lg cursor-pointer",
+                data: { disable_with: "Processing..." } %>
+  </div>
+<% end %>

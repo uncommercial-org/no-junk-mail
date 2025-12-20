@@ -1,0 +1,275 @@
+<% content_for :title, "No Junk Mail - Reduce Paper Waste, Save the Environment" %>
+
+<%# Hero Section %>
+<section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-green-50 via-white to-emerald-50">
+  <%# Background Pattern %>
+  <div class="absolute inset-0 opacity-10" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs>
+        <pattern id="leaf-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M10 2C10 2 8 6 10 10C12 6 10 2 10 2Z" fill="currentColor" class="text-green-600"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#leaf-pattern)"/>
+    </svg>
+  </div>
+
+  <%# Hero Image Placeholder %>
+  <div class="absolute inset-0 z-0">
+    <div class="w-full h-full bg-gradient-to-r from-green-600/20 to-emerald-600/20"></div>
+    <%# Placeholder for hero image - replace with actual image %>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <div class="text-center p-8 bg-white/80 rounded-3xl shadow-2xl backdrop-blur-sm max-w-4xl mx-4">
+        <%# Mailbox Icon %>
+        <div class="mb-6">
+          <svg class="w-32 h-32 mx-auto text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
+          Say <span class="text-green-600">No</span> to Junk Mail
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          Join thousands of households reducing paper waste. 
+          Get your free sticker and help save the environment.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <%= link_to new_sticker_request_path, class: "btn-primary inline-flex items-center justify-center text-lg" do %>
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Get Free Sticker
+          <% end %>
+          
+          <%= link_to new_sticker_request_path(type: 'pdf'), class: "btn-secondary inline-flex items-center justify-center text-lg" do %>
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            Download PDF
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Impact Counter Section %>
+<section class="py-16 bg-gray-900 text-white" aria-labelledby="impact-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 id="impact-heading" class="text-3xl md:text-4xl font-bold text-center mb-12">
+      Making an <span class="text-green-400">Impact</span>
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto" data-controller="counter" data-counter-url-value="<%= api_v1_statistics_path %>">
+      <%# Total Requests %>
+      <div class="text-center p-6 rounded-2xl bg-gray-800/50 backdrop-blur">
+        <div class="text-5xl md:text-6xl font-bold text-green-400 mb-2 counter-animate" data-counter-target="totalRequests" aria-live="polite">
+          <%= number_with_delimiter(@statistics[:total_requests]) %>
+        </div>
+        <div class="text-gray-400 text-lg flex items-center justify-center">
+          <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          Stickers Requested
+        </div>
+      </div>
+      
+      <%# CO2 Saved %>
+      <div class="text-center p-6 rounded-2xl bg-gray-800/50 backdrop-blur">
+        <div class="text-5xl md:text-6xl font-bold text-green-400 mb-2 counter-animate" data-counter-target="co2Saved" aria-live="polite">
+          <%= @statistics[:co2_saved_kg] %><span class="text-2xl">kg</span>
+        </div>
+        <div class="text-gray-400 text-lg flex items-center justify-center">
+          <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+          CO₂ Saved Per Year
+        </div>
+      </div>
+      
+      <%# PDFs Sent %>
+      <div class="text-center p-6 rounded-2xl bg-gray-800/50 backdrop-blur">
+        <div class="text-5xl md:text-6xl font-bold text-green-400 mb-2 counter-animate" data-counter-target="pdfDownloads" aria-live="polite">
+          <%= number_with_delimiter(@statistics[:pdf_downloads]) %>
+        </div>
+        <div class="text-gray-400 text-lg flex items-center justify-center">
+          <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          PDFs Sent
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# How It Works Section %>
+<section class="py-20 bg-white" aria-labelledby="how-it-works-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 id="how-it-works-heading" class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">
+      How It Works
+    </h2>
+    <p class="text-xl text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+      Getting your "No Junk Mail" sticker is easy and free. Just follow these simple steps.
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      <%# Step 1 %>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-2xl font-bold text-green-600">1</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Request Your Sticker</h3>
+        <p class="text-gray-600">
+          Fill out our simple form. Choose between downloading a PDF or receiving a printed sticker by mail.
+        </p>
+      </div>
+      
+      <%# Step 2 %>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-2xl font-bold text-green-600">2</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Receive Your Sticker</h3>
+        <p class="text-gray-600">
+          Get your sticker via email instantly, or receive printed stickers via mail.
+        </p>
+      </div>
+      
+      <%# Step 3 %>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-2xl font-bold text-green-600">3</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Place It & Save</h3>
+        <p class="text-gray-600">
+          Put the sticker inside your mailbox. Watch your junk mail disappear and save the environment!
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Request Form Section %>
+<section id="request-form" class="py-20 bg-green-50" aria-labelledby="request-form-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto">
+      <h2 id="request-form-heading" class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">
+        Get Your Free Sticker
+      </h2>
+      <p class="text-xl text-gray-600 text-center mb-8">
+        Choose how you'd like to receive your "No Junk Mail" sticker.
+      </p>
+      
+      <div class="bg-white rounded-2xl shadow-xl p-8">
+        <div class="flex justify-center space-x-4 mb-8">
+          <%= link_to new_sticker_request_path(type: 'pdf'), class: "flex-1 text-center py-4 px-6 rounded-xl border-2 border-green-600 bg-green-50 text-green-700 font-semibold hover:bg-green-100 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2" do %>
+            <svg class="w-8 h-8 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            Download PDF
+          <% end %>
+          
+          <%= link_to new_sticker_request_path(type: 'printed'), class: "flex-1 text-center py-4 px-6 rounded-xl border-2 border-gray-300 bg-white text-gray-700 font-semibold hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2" do %>
+            <svg class="w-8 h-8 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            Get Printed Sticker
+          <% end %>
+        </div>
+        
+        <p class="text-center text-gray-500 text-sm">
+          Both options are completely free. We just want to help reduce junk mail waste!
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Benefits Section %>
+<section class="py-20 bg-white" aria-labelledby="benefits-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 id="benefits-heading" class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">
+      Why Say No to Junk Mail?
+    </h2>
+    <p class="text-xl text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+      Reducing junk mail benefits you and the planet in many ways.
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <%# Benefit 1 %>
+      <div class="bg-green-50 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Save Trees</h3>
+        <p class="text-gray-600 text-sm">
+          Reducing paper waste helps protect forests and wildlife habitats.
+        </p>
+      </div>
+      
+      <%# Benefit 2 %>
+      <div class="bg-blue-50 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Save Time</h3>
+        <p class="text-gray-600 text-sm">
+          Spend less time sorting through unwanted mail and advertisements.
+        </p>
+      </div>
+      
+      <%# Benefit 3 %>
+      <div class="bg-purple-50 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Protect Privacy</h3>
+        <p class="text-gray-600 text-sm">
+          Reduce the risk of identity theft from discarded personal mail.
+        </p>
+      </div>
+      
+      <%# Benefit 4 %>
+      <div class="bg-amber-50 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Less Clutter</h3>
+        <p class="text-gray-600 text-sm">
+          Keep your home tidier with fewer unwanted papers piling up.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Call to Action Section %>
+<section class="py-20 bg-gradient-to-r from-green-600 to-emerald-600 text-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+      Ready to Make a Difference?
+    </h2>
+    <p class="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
+      Join thousands of households who have already reduced their junk mail. 
+      Get your free sticker today!
+    </p>
+    <%= link_to new_sticker_request_path, class: "inline-flex items-center bg-white text-green-600 hover:bg-green-50 px-8 py-4 rounded-xl font-bold text-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-green-600" do %>
+      Get Your Free Sticker
+      <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    <% end %>
+  </div>
+</section>
