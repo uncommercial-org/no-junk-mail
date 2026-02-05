@@ -26,6 +26,8 @@
 .DS_Store
 config/secrets.yml.key
 *.session
+.claude/
+.planning/
 telethon.log
 config/master.key
 coverage
@@ -37,6 +39,7 @@ logfile
 /public/images
 /public/sitemap*
 .ruby-gemset
+.env
 .env.local
 .env.*.local
 .env.test.local

@@ -1,6 +1,8 @@
 # No Junk Mail 📬
 
-A Rails 8 application that helps people request "No Junk Mail" stickers for their mailboxes. Reduce paper waste, save the environment, one sticker at a time!
+A Rails 8 application that helps people request "No Junk Mail" stickers for their mailboxes. Reduce paper waste, save the environment!
+
+![Main page screenshot](main_page.png)
 
 ![Ruby](https://img.shields.io/badge/Ruby-3.3+-red.svg)
 ![Rails](https://img.shields.io/badge/Rails-8.0-red.svg)
@@ -10,7 +12,7 @@ A Rails 8 application that helps people request "No Junk Mail" stickers for thei
 ## Features
 
 - 🏠 **Landing Page** - Colorful, eco-themed interface with environmental impact statistics
-- 📧 **PDF Sticker Request** - Get a PDF sticker via email instantly
+- 📧 **PDF Sticker Request** - Download a PDF sticker instantly
 - 📬 **Printed Sticker Request** - Request printed stickers delivered to your door
 - 📊 **Interactive Counter** - Live statistics showing requests and CO₂ saved
 - ♿ **Accessible** - WCAG 2.1 AA compliant with full keyboard navigation
@@ -30,7 +32,7 @@ A Rails 8 application that helps people request "No Junk Mail" stickers for thei
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/no-junk-mail.git
+git clone git@github.com:uncommercial-org/no-junk-mail.git
 cd no-junk-mail
 
 # Install dependencies
@@ -40,7 +42,7 @@ bundle install
 rails db:setup
 
 # Start the development server
-bin/dev
+rails s
 ```
 
 Visit `http://localhost:3000` to see the application.
@@ -59,6 +61,9 @@ RECAPTCHA_SECRET_KEY=your_google_recaptcha_secret_key
 # Mailgun (for sending emails)
 MAILGUN_API_KEY=your_mailgun_api_key
 MAILGUN_DOMAIN=your_mailgun_domain
+
+# Google Tag Manager (for analytics)
+GTM_CONTAINER_ID=GTM-XXXXXXX
 
 # Optional customization
 SITE_NAME="No Junk Mail"
@@ -87,10 +92,7 @@ Replace the placeholder file at `public/stickers/no-junk-mail.pdf` with your act
 
 ```bash
 # Run all tests
-rails test
-
-# Run system tests
-rails test:system
+rspec spec
 ```
 
 ### Code Style
@@ -117,16 +119,6 @@ rails runner "puts Statistic.all_stats"
 
 ## Deployment
 
-### Using Kamal (Recommended)
-
-```bash
-# Setup Kamal
-kamal setup
-
-# Deploy
-kamal deploy
-```
-
 ### Using Docker
 
 ```bash
@@ -150,8 +142,8 @@ docker run -p 3000:3000 -e RAILS_MASTER_KEY=your_key no-junk-mail
 This application follows strict privacy practices:
 
 - **Email requests**: Email is deleted after sending the PDF
-- **Print requests**: All personal data except city is deleted after shipping
-- **Retained data**: Only city (for statistics) and IP address (for security)
+- **Print requests**: All personal data except city and province is deleted after shipping
+- **Retained data**: Only city and province (for statistics) and IP address (for security)
 
 See the full [Privacy Policy](/privacy) for details.
 
@@ -174,10 +166,6 @@ Response:
 }
 ```
 
-## Architecture
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed technical documentation.
-
 ### Tech Stack
 
 - **Backend**: Ruby on Rails 8.0
@@ -185,6 +173,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed technical document
 - **Frontend**: TailwindCSS 4.0, Hotwire (Turbo + Stimulus)
 - **Email**: Action Mailer with Mailgun
 - **Security**: Google reCAPTCHA v3, Rack::Attack
+- **Analytics**: Google Tag Manager, Google Analytics
 
 ## Contributing
 

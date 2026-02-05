@@ -35,28 +35,88 @@
   <%# Hidden request type %>
   <%= f.hidden_field :request_type %>
 
-  <%# Email field (always shown) %>
-  <div class="mb-6">
-    <%= f.label :email, class: "form-label" do %>
-      Email Address <span class="text-red-500" aria-hidden="true">*</span>
-      <span class="sr-only">(required)</span>
-    <% end %>
-    <%= f.email_field :email, 
+  <%# Email field (only for printed stickers) %>
+  <% if sticker_request.printed_sticker? %>
+    <div class="mb-6">
+      <%= f.label :email, class: "form-label" do %>
+        Email Address <span class="text-red-500" aria-hidden="true">*</span>
+        <span class="sr-only">(required)</span>
+      <% end %>
+      <%= f.email_field :email, 
+                        required: true,
+                        placeholder: "your@email.com",
+                        autocomplete: "email",
+                        aria: { 
+                          required: true, 
+                          describedby: "email-hint",
+                          invalid: sticker_request.errors[:email].any?
+                        },
+                        class: "form-input #{sticker_request.errors[:email].any? ? 'border-red-500' : ''}" %>
+      <p id="email-hint" class="form-hint">
+        We'll send a confirmation to this address.
+      </p>
+      <% if sticker_request.errors[:email].any? %>
+        <p class="form-error" role="alert"><%= sticker_request.errors[:email].first %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%# City and Province fields for PDF downloads (always shown for all request types) %>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div>
+      <%= f.label :city, class: "form-label" do %>
+        City <span class="text-red-500" aria-hidden="true">*</span>
+        <span class="sr-only">(required)</span>
+      <% end %>
+      <%= f.text_field :city, 
                       required: true,
-                      placeholder: "your@email.com",
-                      autocomplete: "email",
+                      placeholder: "Vancouver",
+                      autocomplete: "address-level2",
                       aria: { 
-                        required: true, 
-                        describedby: "email-hint",
-                        invalid: sticker_request.errors[:email].any?
+                        required: true,
+                        invalid: sticker_request.errors[:city].any?
                       },
-                      class: "form-input #{sticker_request.errors[:email].any? ? 'border-red-500' : ''}" %>
-    <p id="email-hint" class="form-hint">
-      We'll send a confirmation to this address.
-    </p>
-    <% if sticker_request.errors[:email].any? %>
-      <p class="form-error" role="alert"><%= sticker_request.errors[:email].first %></p>
-    <% end %>
+                      class: "form-input #{sticker_request.errors[:city].any? ? 'border-red-500' : ''}" %>
+      <% if sticker_request.errors[:city].any? %>
+        <p class="form-error" role="alert"><%= sticker_request.errors[:city].first %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= f.label :province, class: "form-label" do %>
+        Province <span class="text-red-500" aria-hidden="true">*</span>
+        <span class="sr-only">(required)</span>
+      <% end %>
+      <%= f.select :province, 
+                  options_for_select([
+                    ["Alberta", "AB"],
+                    ["British Columbia", "BC"],
+                    ["Manitoba", "MB"],
+                    ["New Brunswick", "NB"],
+                    ["Newfoundland and Labrador", "NL"],
+                    ["Northwest Territories", "NT"],
+                    ["Nova Scotia", "NS"],
+                    ["Nunavut", "NU"],
+                    ["Ontario", "ON"],
+                    ["Prince Edward Island", "PE"],
+                    ["Quebec", "QC"],
+                    ["Saskatchewan", "SK"],
+                    ["Yukon", "YT"]
+                  ], sticker_request.province),
+                  { include_blank: "Select Province" },
+                  { 
+                    required: true,
+                    autocomplete: "address-level1",
+                    aria: { 
+                      required: true,
+                      invalid: sticker_request.errors[:province].any?
+                    },
+                    class: "form-input #{sticker_request.errors[:province].any? ? 'border-red-500' : ''}"
+                  } %>
+      <% if sticker_request.errors[:province].any? %>
+        <p class="form-error" role="alert"><%= sticker_request.errors[:province].first %></p>
+      <% end %>
+    </div>
   </div>
 
   <%# Printed sticker fields %>
@@ -113,63 +173,6 @@
                         class: "form-input" %>
       </div>
 
-      <%# City and Province %>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div>
-          <%= f.label :city, class: "form-label" do %>
-            City <span class="text-red-500" aria-hidden="true">*</span>
-            <span class="sr-only">(required)</span>
-          <% end %>
-          <%= f.text_field :city, 
-                          required: true,
-                          placeholder: "Vancouver",
-                          autocomplete: "address-level2",
-                          aria: { 
-                            required: true,
-                            invalid: sticker_request.errors[:city].any?
-                          },
-                          class: "form-input #{sticker_request.errors[:city].any? ? 'border-red-500' : ''}" %>
-          <% if sticker_request.errors[:city].any? %>
-            <p class="form-error" role="alert"><%= sticker_request.errors[:city].first %></p>
-          <% end %>
-        </div>
-
-        <div>
-          <%= f.label :province, class: "form-label" do %>
-            Province <span class="text-red-500" aria-hidden="true">*</span>
-            <span class="sr-only">(required)</span>
-          <% end %>
-          <%= f.select :province, 
-                      options_for_select([
-                        ["Alberta", "AB"],
-                        ["British Columbia", "BC"],
-                        ["Manitoba", "MB"],
-                        ["New Brunswick", "NB"],
-                        ["Newfoundland and Labrador", "NL"],
-                        ["Northwest Territories", "NT"],
-                        ["Nova Scotia", "NS"],
-                        ["Nunavut", "NU"],
-                        ["Ontario", "ON"],
-                        ["Prince Edward Island", "PE"],
-                        ["Quebec", "QC"],
-                        ["Saskatchewan", "SK"],
-                        ["Yukon", "YT"]
-                      ], sticker_request.province),
-                      { include_blank: "Select Province" },
-                      { 
-                        required: true,
-                        autocomplete: "address-level1",
-                        aria: { 
-                          required: true,
-                          invalid: sticker_request.errors[:province].any?
-                        },
-                        class: "form-input #{sticker_request.errors[:province].any? ? 'border-red-500' : ''}"
-                      } %>
-          <% if sticker_request.errors[:province].any? %>
-            <p class="form-error" role="alert"><%= sticker_request.errors[:province].first %></p>
-          <% end %>
-        </div>
-      </div>
 
       <%# Postal Code %>
       <div class="mb-6">

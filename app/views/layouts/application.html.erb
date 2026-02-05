@@ -28,6 +28,16 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
+    <% if Rails.env.production? && ENV["GOOGLE_TAG_MANAGER_ID"].present? %>
+      <!-- Google Tag Manager -->
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer', <%= ENV["GOOGLE_TAG_MANAGER_ID"] %>);</script>
+      <!-- End Google Tag Manager -->
+    <% end %>
+
     <%# reCAPTCHA %>
     <% if Rails.env.production? || ENV["RECAPTCHA_SITE_KEY"].present? %>
       <%= recaptcha_v3(action: 'sticker_request', turbolinks: true) %>
@@ -35,6 +45,12 @@
   </head>
 
   <body class="min-h-screen bg-white font-sans text-gray-800 antialiased">
+    <% if Rails.env.production? && ENV["GOOGLE_TAG_MANAGER_ID"].present? %>
+      <!-- Google Tag Manager (noscript) -->
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<%= ENV["GOOGLE_TAG_MANAGER_ID"] %>"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+      <!-- End Google Tag Manager (noscript) -->
+    <% end %>
     <%# Skip links for accessibility %>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-green-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:outline-none">
       Skip to main content
@@ -107,6 +123,7 @@
             <p class="text-gray-400 text-sm">
               Helping households to reduce paper waste. 
               Join the movement for a cleaner mailbox and a greener planet.
+              Its completely free! We do not collect your personal information. Read our <%= link_to "privacy policy", privacy_path, class: "text-green-400 hover:text-green-300 transition-colors" %> for information about data retention.
             </p>
           </div>
 
@@ -139,13 +156,18 @@
         </div>
 
         <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
-          <p>&copy; <%= Date.current.year %> <%= SiteSetting.site_name %>. All rights reserved.</p>
+          <p>&copy; <%= Date.current.year %> <%= SiteSetting.site_name %>.</p>
           <p class="mt-2">
-            Made with 💚 for the environment. 
+            Made with 💚 for the environment.
             <a href="https://github.com/uncommercial-org/no-junk-mail" class="text-green-400 hover:text-green-300 transition-colors" target="_blank" rel="noopener noreferrer">
               Open Source
             </a>
           </p>
+          <div class="mt-4 flex justify-center">
+            <a href="https://ai-label.org/" target="_blank" rel="noopener noreferrer" aria-label="AI-assisted code - Learn more at AI Label">
+              <img src="/assisted-by-ai.svg" alt="Assisted by AI" class="h-8 opacity-60 hover:opacity-100 transition-opacity" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

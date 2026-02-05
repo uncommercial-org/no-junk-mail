@@ -10,7 +10,8 @@ Rails.application.routes.draw do
   # Sticker requests
   resources :sticker_requests, only: [ :new, :create ] do
     collection do
-      get :success
+      get :pdf_success
+      get :mail_success
     end
   end
 

@@ -77,6 +77,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "rails-controller-testing"
   
   # Accessibility testing
   gem "axe-core-rspec", "~> 4.8"

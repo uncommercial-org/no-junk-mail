@@ -12,17 +12,21 @@ class StickerRequestsController < ApplicationController
     @sticker_request.recaptcha_score = @recaptcha_score
 
     if @sticker_request.save
-      if @sticker_request.pdf?
-        StickerMailer.pdf_sticker(@sticker_request).deliver_later
+      StickerFulfillmentService.fulfill(@sticker_request)
+      if @sticker_request.request_type == "pdf"
+        redirect_to pdf_success_sticker_requests_path
+      else
+        redirect_to mail_success_sticker_requests_path
       end
-      redirect_to success_sticker_requests_path(type: @sticker_request.request_type)
     else
       render :new, status: :unprocessable_entity
     end
   end
 
-  def success
-    @request_type = params[:type]
+  def pdf_success
+  end
+
+  def mail_success
   end
 
   private
@@ -48,7 +52,7 @@ class StickerRequestsController < ApplicationController
 
       unless success
         @sticker_request = StickerRequest.new(sticker_request_params)
-        flash.now[:alert] = "reCAPTCHA verification failed. Please try again."
+        flash.now[:alert] = "reCAPTCHA verification failed. Please try again or contact us at #{SiteSetting.contact_email}."
         render :new, status: :unprocessable_entity
       end
     else

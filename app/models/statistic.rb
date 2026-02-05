@@ -18,7 +18,7 @@ class Statistic < ApplicationRecord
     end
 
     def increment!(key, amount = 1)
-      stat = find_or_initialize_by!(key: key)
+      stat = find_or_initialize_by(key: key)
       stat.value ||= 0
       stat.with_lock do
         stat.value += amount
@@ -28,7 +28,7 @@ class Statistic < ApplicationRecord
     end
 
     def decrement!(key, amount = 1)
-      stat = find_or_initialize_by!(key: key)
+      stat = find_or_initialize_by(key: key)
       stat.value ||= 0
       stat.with_lock do
         new_value = [stat.value - amount, 0].max

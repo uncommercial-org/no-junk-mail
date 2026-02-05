@@ -1,7 +1,7 @@
 class StickerRequest < ApplicationRecord
   # Request types
   REQUEST_TYPES = %w[pdf printed_sticker].freeze
-  STATUSES = %w[pending sent fulfilled].freeze
+  STATUSES = %w[pending fulfilled failed].freeze
 
   # Validations
   validates :request_type, presence: true, inclusion: { in: REQUEST_TYPES }
@@ -17,8 +17,8 @@ class StickerRequest < ApplicationRecord
 
   # Scopes
   scope :pending, -> { where(status: "pending") }
-  scope :sent, -> { where(status: "sent") }
   scope :fulfilled, -> { where(status: "fulfilled") }
+  scope :failed, -> { where(status: "failed") }
   scope :pdf_requests, -> { where(request_type: "pdf") }
   scope :printed_sticker_requests, -> { where(request_type: "printed_sticker") }
   scope :with_pii, -> { where(pii_deleted: false) }
@@ -34,31 +34,6 @@ class StickerRequest < ApplicationRecord
 
   def printed_sticker?
     request_type == "printed_sticker"
-  end
-
-  def mark_as_sent!
-    update!(status: "sent")
-    clear_pii! if pdf?
-  end
-
-  def mark_as_fulfilled!
-    update!(status: "fulfilled")
-    clear_pii!
-  end
-
-  # Clear PII but retain city and IP address for statistics
-  def clear_pii!
-    return if pii_deleted?
-
-    update!(
-      email: nil,
-      name: nil,
-      address_line1: nil,
-      address_line2: nil,
-      postal_code: nil,
-      province: nil,
-      pii_deleted: true
-    )
   end
 
   private

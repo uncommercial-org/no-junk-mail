@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Your No Junk Mail Sticker is on its way!</h1>
+    <p>Thank you for your request! We have received your order for <%= @sticker_request.quantity %> printed sticker(s) and will send them to:</p>
+    <p><%= @sticker_request.name %><br>
+    <%= @sticker_request.address_line1 %><br>
+    <% if @sticker_request.address_line2.present? %><%= @sticker_request.address_line2 %><br><% end %>
+    <%= @sticker_request.city %>, <%= @sticker_request.province %> <%= @sticker_request.postal_code %></p>
+    <p>Please allow 2-3 weeks for delivery.</p>
+    <p>If you have any questions, feel free to reply to this email.</p>
+  </body>
+</html>
